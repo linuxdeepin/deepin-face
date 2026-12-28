@@ -70,6 +70,10 @@ void CharaDataManger::loadCharaData()
         if (charaObject.contains("faceChara")) {
             jsonArray = charaObject.value("faceChara").toArray();
         }
+        if (faceSize <= 0 || faceSize != jsonArray.size()) {
+            qWarning() << "Invalid face feature size";
+            continue;
+        }
 
         float *faceChara = static_cast<float *>(
                                malloc(sizeof(float) * static_cast<unsigned long>(faceSize)));
